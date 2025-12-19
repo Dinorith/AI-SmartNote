@@ -1,8 +1,3 @@
-
-  # Smart Note AI Web App
-
-  This is a code bundle for Smart Note AI Web App. The original project is available at https://www.figma.com/design/aTgrOVOGJHRKq8ztUikDH2/Smart-Note-AI-Web-App.
-
   ## Running the code
 
   Run `npm i` to install the dependencies.
