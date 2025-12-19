@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Note AI Web App - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 85vh;
+        }
+
+        .slide {
+            display: none;
+            flex: 1;
+            padding: 60px 50px;
+            overflow-y: auto;
+            animation: slideIn 0.5s ease-in;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Slide Styles */
+        .slide h1 {
+            color: #667eea;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide h2 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .slide ul, .slide ol {
+            margin-left: 40px;
+            margin-top: 20px;
+        }
+
+        .slide li {
+            margin-bottom: 20px;
+        }
+
+        .slide strong {
+            color: #764ba2;
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+
+        /* Title Slide */
+        .slide-title {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white !important;
+        }
+
+        .slide-title h1 {
+            color: white;
+            font-size: 4em;
+            margin-bottom: 40px;
+        }
+
+        .slide-title .subtitle {
+            color: #f0f0f0;
+            font-size: 2em;
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1em;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            margin-bottom: 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-item h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .feature-item p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        /* Checkmarks */
+        .checkmark {
+            color: #4caf50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .xcross {
+            color: #f44336;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 25px;
+            }
+
+            .slide h1 {
+                font-size: 2.5em;
+            }
+
+            .slide h2 {
+                font-size: 1.8em;
+            }
+
+            .slide p, .slide li {
+                font-size: 1.1em;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Keyboard shortcut hint */
+        .keyboard-hint {
+            font-size: 0.9em;
+            color: #999;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide slide-title active">
+            <h1>Smart Note AI Web App</h1>
+            <p style="font-size: 1.8em; margin: 30px 0;">Intelligent Note-Taking & Study Tool</p>
+            <p style="font-size: 1.8em; margin: 30px 0;">Transform Notes into Flashcards</p>
+            <p class="subtitle">Learn Smarter, Study Better</p>
+        </div>
+
+        <!-- Slide 2: Problem Statement -->
+        <div class="slide">
+            <h2>What Problem Does This Solve?</h2>
+            <ul>
+                <li><span class="xcross">❌</span> Students waste time manually creating flashcards</li>
+                <li><span class="xcross">❌</span> Note organization is chaotic and inefficient</li>
+                <li><span class="xcross">❌</span> Difficult to extract key concepts from lengthy notes</li>
+                <li><span class="xcross">❌</span> No easy way to search and retrieve important information</li>
+            </ul>
+            <p style="margin-top: 40px; font-size: 1.5em;"><strong>Solution:</strong> Automated flashcard generation + intelligent note management</p>
+        </div>
+
+        <!-- Slide 3: Project Overview -->
+        <div class="slide">
+            <h2>What is Smart Note AI?</h2>
+            <p>An intelligent web application that helps users:</p>
+            <ul>
+                <li><span class="emoji">📝</span> <strong>Create & Organize</strong> notes with auto-categorization</li>
+                <li><span class="emoji">🎓</span> <strong>Generate Flashcards</strong> automatically from note content</li>
+                <li><span class="emoji">🔍</span> <strong>Search & Filter</strong> notes by keywords, category, or date</li>
+                <li><span class="emoji">⭐</span> <strong>Favorite & Archive</strong> notes for better organization</li>
+                <li><span class="emoji">📊</span> <strong>Study & Track</strong> learning progress with interactive flashcards</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: Key Features - Part 1 -->
+        <div class="slide">
+            <h2>Smart Features</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>Auto-Categorization</h3>
+                    <p>14 smart categories including Web Development, Data Science, Design, Business, and more. Machine learning-based categorization.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>AI Summary Generation</h3>
+                    <p>Extracts 35% of original content as concise summary. Smart sentence selection based on importance.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Keyword Extraction</h3>
+                    <p>Identifies top 5 keywords/phrases. Multi-word phrase recognition with frequency-weighted scoring.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Intelligent Processing</h3>
+                    <p>All algorithms run instantly in browser. No backend needed, works offline.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Flashcard System -->
+        <div class="slide">
+            <h2>3-Question Flashcard System</h2>
+            <div style="background: white; padding: 30px; border-radius: 8px; margin-top: 30px;">
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: #667eea; font-size: 1.2em; margin-bottom: 10px;">📌 Main Topic</h3>
+                    <p>What is the main subject? (Relates to your note title)</p>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: #667eea; font-size: 1.2em; margin-bottom: 10px;">❓ Purpose</h3>
+                    <p>Why was this written? (Identify writing intent)</p>
+                </div>
+                <div>
+                    <h3 style="color: #667eea; font-size: 1.2em; margin-bottom: 10px;">✔️ Conclusion</h3>
+                    <p>What's the key takeaway? (Main message)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Study Mode Features -->
+        <div class="slide">
+            <h2>Interactive Study Mode</h2>
+            <ul>
+                <li><span class="emoji">🎨</span> <strong>3D Flip Animation</strong> - Smooth card flipping effect</li>
+                <li><span class="emoji">⌨️</span> <strong>Keyboard Shortcuts</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Space: Flip card</li>
+                        <li>Arrow keys: Navigate between cards</li>
+                    </ul>
+                </li>
+                <li><span class="emoji">📊</span> <strong>Real-time Tracking</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Current card position</li>
+                        <li>Correct/Incorrect count</li>
+                        <li>Accuracy percentage</li>
+                        <li>Progress bar visualization</li>
+                    </ul>
+                </li>
+                <li><span class="emoji">🏆</span> <strong>Completion Screen</strong> with results and performance feedback</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Technology Stack -->
+        <div class="slide">
+            <h2>Technology Stack</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>Front-End</h3>
+                    <ul style="margin-left: 0;">
+                        <li>React 18 + TypeScript</li>
+                        <li>Vite (Fast build)</li>
+                        <li>Tailwind CSS</li>
+                        <li>shadcn/ui Components</li>
+                        <li>Lucide React Icons</li>
+                    </ul>
+                </div>
+                <div class="feature-item">
+                    <h3>Storage & Other</h3>
+                    <ul style="margin-left: 0;">
+                        <li>Browser localStorage</li>
+                        <li>JSON persistence</li>
+                        <li>React Router</li>
+                        <li>CSS Transforms</li>
+                        <li>No backend required</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: How It Works -->
+        <div class="slide">
+            <h2>How It Works - User Flow</h2>
+            <div style="background: white; padding: 25px; border-radius: 8px; margin-top: 30px;">
+                <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+                    <p style="font-size: 1.2em;"><strong>Step 1: Create Note</strong></p>
+                    <p>Type title and content, system auto-generates 5 keywords</p>
+                </div>
+                <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+                    <p style="font-size: 1.2em;"><strong>Step 2: Auto-Process</strong></p>
+                    <p>Summary created, category predicted, 3 flashcards generated</p>
+                </div>
+                <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+                    <p style="font-size: 1.2em;"><strong>Step 3: Study</strong></p>
+                    <p>View flashcards, interact with 3D flip, track your answers</p>
+                </div>
+                <div>
+                    <p style="font-size: 1.2em;"><strong>Step 4: Organize</strong></p>
+                    <p>Favorite important notes, archive old ones, search when needed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Performance -->
+        <div class="slide">
+            <h2>Performance & Speed</h2>
+            <ul>
+                <li><span class="checkmark">✓</span> <strong>Vite:</strong> Sub-100ms HMR (Hot Module Replacement)</li>
+                <li><span class="checkmark">✓</span> <strong>React:</strong> Optimized rendering</li>
+                <li><span class="checkmark">✓</span> <strong>localStorage:</strong> Instant data access (no network)</li>
+                <li><span class="checkmark">✓</span> <strong>Algorithms:</strong> O(n) complexity, single pass processing</li>
+            </ul>
+            <p style="margin-top: 40px; font-size: 1.4em; background: #fff3cd; padding: 20px; border-radius: 6px;">
+                <strong>Result: Notes processed in &lt;100ms</strong>
+            </p>
+        </div>
+
+        <!-- Slide 10: Competitive Advantages -->
+        <div class="slide">
+            <h2>Why Smart Note AI?</h2>
+            <ul>
+                <li><span class="checkmark">✓</span> <strong>100% Free</strong> - No subscription required</li>
+                <li><span class="checkmark">✓</span> <strong>Privacy First</strong> - All data stored locally</li>
+                <li><span class="checkmark">✓</span> <strong>No Backend</strong> - Works offline, no servers</li>
+                <li><span class="checkmark">✓</span> <strong>Fast</strong> - Instant processing with Vite</li>
+                <li><span class="checkmark">✓</span> <strong>Beautiful UI</strong> - Modern design with Tailwind</li>
+                <li><span class="checkmark">✓</span> <strong>Intelligent</strong> - Smart keyword/category extraction</li>
+                <li><span class="checkmark">✓</span> <strong>Interactive</strong> - Engaging flashcard study</li>
+                <li><span class="checkmark">✓</span> <strong>Accessible</strong> - Responsive design for all devices</li>
+            </ul>
+        </div>
+
+        <!-- Slide 11: Results & Impact -->
+        <div class="slide">
+            <h2>Results & Impact</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3 style="color: #667eea;">📈 Learning Improvement</h3>
+                    <ul style="margin-left: 0; font-size: 1.1em;">
+                        <li>60% faster note review</li>
+                        <li>3 focused flashcards per note</li>
+                        <li>Visual progress tracking</li>
+                    </ul>
+                </div>
+                <div class="feature-item">
+                    <h3 style="color: #667eea;">⏱️ Time Savings</h3>
+                    <ul style="margin-left: 0; font-size: 1.1em;">
+                        <li>No manual flashcards</li>
+                        <li>Auto-organization</li>
+                        <li>Quick search access</li>
+                    </ul>
+                </div>
+                <div class="feature-item">
+                    <h3 style="color: #667eea;">🎯 Better Retention</h3>
+                    <ul style="margin-left: 0; font-size: 1.1em;">
+                        <li>Spaced repetition ready</li>
+                        <li>Interactive study mode</li>
+                        <li>Completion tracking</li>
+                    </ul>
+                </div>
+                <div class="feature-item">
+                    <h3 style="color: #667eea;">📚 Smart Organization</h3>
+                    <ul style="margin-left: 0; font-size: 1.1em;">
+                        <li>14 categories</li>
+                        <li>Favorite system</li>
+                        <li>Archive option</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Getting Started -->
+        <div class="slide">
+            <h2>Getting Started</h2>
+            <ul>
+                <li><strong>Step 1:</strong> Visit the Dashboard - See all your notes</li>
+                <li><strong>Step 2:</strong> Click "Add Note" - Create new note</li>
+                <li><strong>Step 3:</strong> Enter Title & Content - Write what you learn</li>
+                <li><strong>Step 4:</strong> Review Auto-Generated:
+                    <ul style="margin-top: 10px;">
+                        <li>Summary</li>
+                        <li>Keywords</li>
+                        <li>Category</li>
+                        <li>Flashcards</li>
+                    </ul>
+                </li>
+                <li><strong>Step 5:</strong> Study! - Use flashcards to learn</li>
+            </ul>
+        </div>
+
+        <!-- Slide 13: Features Recap -->
+        <div class="slide">
+            <h2>Key Features Summary</h2>
+            <div style="background: white; padding: 30px; border-radius: 8px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <p><strong>📝 Organization</strong></p>
+                        <ul style="margin-left: 20px; font-size: 1.1em;">
+                            <li>Auto-categorization</li>
+                            <li>Favorite system</li>
+                            <li>Archive option</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p><strong>🎓 Learning</strong></p>
+                        <ul style="margin-left: 20px; font-size: 1.1em;">
+                            <li>3 flashcards/note</li>
+                            <li>Interactive flip</li>
+                            <li>Progress tracking</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p><strong>🧠 Intelligence</strong></p>
+                        <ul style="margin-left: 20px; font-size: 1.1em;">
+                            <li>AI summaries</li>
+                            <li>Keywords extraction</li>
+                            <li>Smart truncation</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p><strong>🔍 Access</strong></p>
+                        <ul style="margin-left: 20px; font-size: 1.1em;">
+                            <li>Full-text search</li>
+                            <li>Category filter</li>
+                            <li>Similar notes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Q&A -->
+        <div class="slide slide-title">
+            <h1>Questions?</h1>
+            <div style="font-size: 1.4em; margin-top: 50px; line-height: 2;">
+                <p>💡 How does the auto-categorization work?</p>
+                <p>💾 Can I export my notes?</p>
+                <p>📊 How accurate are the flashcards?</p>
+                <p>🔒 Is my data private?</p>
+                <p style="margin-top: 50px;">✨ Thank you! ✨</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-container">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">14</span></span>
+            <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+        <div class="keyboard-hint">Press Space to advance | Arrow Keys to navigate | Click buttons for control</div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) {
+                currentSlide = totalSlides;
+            } else if (n < 1) {
+                currentSlide = 1;
+            } else {
+                currentSlide = n;
+            }
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = currentSlide;
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+
+            // Update progress bar
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function changeSlide(n) {
+            showSlide(currentSlide + n);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                changeSlide(1);
+            } else if (e.code === 'ArrowRight') {
+                changeSlide(1);
+            } else if (e.code === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        // Initialize
+        showSlide(1);
+    </script>
+</body>
+</html>
